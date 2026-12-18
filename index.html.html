@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartLearn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0%,#16224F,#060B1F 60%) fixed;color:#E8EEFF;font:16px/1.5 'Space Grotesk',system-ui,sans-serif}
+.m{color:#A9B6DC}.err{color:#FF7A9C}.ok{color:#4DD8FF}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+h1{font-size:2rem;margin:0 0 6px}h2,h3{margin:0 0 12px}
+.c{background:rgba(120,150,255,.08);border:1px solid rgba(120,170,255,.25);border-radius:16px;padding:20px;box-shadow:0 0 28px rgba(77,216,255,.07);backdrop-filter:blur(8px)}
+.row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;align-items:flex-start}.row>.c{flex:1;min-width:240px}
+.big{font-size:1.8rem;font-weight:700;margin-top:4px}
+label{display:block;color:#A9B6DC;font-size:14px;margin-bottom:14px}
+input,select,textarea{width:100%;min-height:44px;margin-top:6px;border-radius:10px;border:1px solid rgba(120,170,255,.35);background:rgba(6,11,31,.7);color:#E8EEFF;padding:8px 12px;font:inherit}
+.b,.g,.k{min-height:44px;border-radius:12px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;margin:0 8px 8px 0}
+.b{background:linear-gradient(90deg,#4DD8FF,#8B7CFF);color:#060B1F;border:0}
+.g{background:transparent;color:#E8EEFF;border:1px solid rgba(120,170,255,.45)}
+.k{display:block;width:100%;text-align:left;background:rgba(120,150,255,.1);color:#E8EEFF;border:1px solid rgba(120,170,255,.3);font-weight:500}
+.k.on{border-color:#4DD8FF;color:#4DD8FF;background:rgba(77,216,255,.15)}.k.good{border-color:#4DD8FF;background:rgba(77,216,255,.2)}.k.bad{border-color:#FF7A9C;background:rgba(255,122,156,.15)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #4DD8FF;outline-offset:2px}
+nav{display:flex;align-items:center;gap:6px;padding:12px 20px;flex-wrap:wrap;border-bottom:1px solid rgba(120,170,255,.18)}
+nav b{font-size:1.3rem;color:#4DD8FF;margin-right:auto}
+nav button.t{background:none;border:0;color:#A9B6DC;padding:10px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+nav button.t.on{color:#4DD8FF;background:rgba(77,216,255,.13)}
+#links{display:flex;flex-wrap:wrap;gap:6px}
+#menu{display:none}
+@media(max-width:940px){#menu{display:block}#links{display:none;width:100%;flex-direction:column}#links.open{display:flex}nav button.t{text-align:left;width:100%;min-height:44px}}
+.tag{display:inline-block;border:1px solid;border-radius:999px;padding:2px 10px;font-size:12px}
+.Strong,.Detailed{color:#4DD8FF}.Average{color:#B7AEFF}.Weak{color:#FF7A9C}.Legacy{color:#FFC76B}
+.bar{height:10px;border-radius:8px;background:rgba(120,170,255,.18);margin:6px 0 14px}.bar i{display:block;height:10px;border-radius:8px;background:linear-gradient(90deg,#4DD8FF,#8B7CFF)}
+.bar.Weak i{background:#FF7A9C}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(120,170,255,.15);font-size:14px}
+.scroll{overflow-x:auto}
+.auth{min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;padding:24px}
+.auth .c{width:100%;max-width:420px}
+.trend{display:flex;align-items:flex-end;gap:10px;height:140px}.trend div{flex:1;background:linear-gradient(#4DD8FF,#8B7CFF);border-radius:8px 8px 0 0;min-height:4px}
+.o{perspective:900px;height:200px;display:flex;justify-content:center;align-items:center}
+.o div{width:170px;height:170px;position:relative;transform-style:preserve-3d;animation:sp 20s linear infinite}
+.o i{position:absolute;inset:0;border:1.5px solid rgba(77,216,255,.65);border-radius:50%}
+.o i:nth-child(2){transform:rotateY(60deg)}.o i:nth-child(3){transform:rotateY(120deg)}.o i:nth-child(4){transform:rotateX(90deg)}
+@keyframes sp{to{transform:rotateY(360deg) rotateX(180deg)}}
+.q{perspective:800px;height:150px;display:flex;justify-content:center;align-items:center}
+.q div{width:80px;height:80px;position:relative;transform-style:preserve-3d;animation:sq 16s linear infinite}
+.q i{position:absolute;inset:0;border:1.5px solid rgba(139,124,255,.75);background:rgba(139,124,255,.08)}
+.q i:nth-child(1){transform:translateZ(40px)}.q i:nth-child(2){transform:rotateY(90deg) translateZ(40px)}.q i:nth-child(3){transform:rotateY(180deg) translateZ(40px)}
+.q i:nth-child(4){transform:rotateY(-90deg) translateZ(40px)}.q i:nth-child(5){transform:rotateX(90deg) translateZ(40px)}.q i:nth-child(6){transform:rotateX(-90deg) translateZ(40px)}
+@keyframes sq{to{transform:rotateX(360deg) rotateY(360deg)}}
+.h{animation:fl 6s ease-in-out infinite alternate;transform:perspective(700px) rotateY(-12deg) rotateX(5deg);text-align:center;max-width:220px}
+@keyframes fl{to{transform:perspective(700px) rotateY(12deg) rotateX(-4deg)}}
+body[data-motion=reduced] .o div,body[data-motion=reduced] .q div,body[data-motion=reduced] .h{animation-duration:60s}
+body[data-motion=reduced] .h,body[data-motion=off] .h{animation:none}
+body[data-motion=off] *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){body[data-motion=full] *{animation:none!important}}
+
+:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}html{color-scheme:dark}
+</style>
+</head>
+<body data-motion="full">
+<div id="root"></div>
+<script>
+// public/js/app.js - the whole browser side: login screens and the seven pages.
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ===== Built-in "server": everything is stored in THIS browser (localStorage). ===== */
+const SEED = [{"subject": "Math", "topic": "Algebra", "difficulty": 1, "text": "Solve: 2x + 6 = 14. What is x?", "a": "2", "b": "3", "c": "4", "d": "5", "correct": 3, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Algebra", "difficulty": 1, "text": "What is the value of 3^3?", "a": "6", "b": "9", "c": "27", "d": "81", "correct": 3, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Algebra", "difficulty": 2, "text": "The roots of x^2 - 5x + 6 = 0 are:", "a": "1 and 6", "b": "2 and 3", "c": "-2 and -3", "d": "-1 and 6", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Algebra", "difficulty": 2, "text": "Simplify: (a+b)^2 - (a-b)^2", "a": "2ab", "b": "4ab", "c": "a^2 + b^2", "d": "0", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Algebra", "difficulty": 3, "text": "If x + 1/x = 3, then x^2 + 1/x^2 equals:", "a": "5", "b": "7", "c": "9", "d": "11", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Algebra", "difficulty": 3, "text": "The sum of the roots of 2x^2 - 7x + 3 = 0 is:", "a": "7/2", "b": "-7/2", "c": "3/2", "d": "-3/2", "correct": 1, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Geometry", "difficulty": 1, "text": "The sum of the interior angles of a triangle is:", "a": "90 degrees", "b": "180 degrees", "c": "270 degrees", "d": "360 degrees", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Geometry", "difficulty": 1, "text": "Area of a rectangle with length 8 and width 5:", "a": "13", "b": "26", "c": "40", "d": "80", "correct": 3, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Geometry", "difficulty": 2, "text": "Hypotenuse of a right triangle with legs 6 and 8:", "a": "10", "b": "12", "c": "14", "d": "15", "correct": 1, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Geometry", "difficulty": 2, "text": "Area of a circle with radius 7 (use pi = 22/7):", "a": "44", "b": "154", "c": "308", "d": "49", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Geometry", "difficulty": 3, "text": "The sum of the interior angles of a hexagon is:", "a": "540 degrees", "b": "720 degrees", "c": "900 degrees", "d": "1080 degrees", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Math", "topic": "Geometry", "difficulty": 3, "text": "Number of diagonals in a polygon with 8 sides:", "a": "16", "b": "20", "c": "24", "d": "28", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "C Basics", "difficulty": 1, "text": "Which header file is needed for printf()?", "a": "stdlib.h", "b": "stdio.h", "c": "string.h", "d": "math.h", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "C Basics", "difficulty": 1, "text": "Which symbol ends a statement in C?", "a": ":", "b": ".", "c": ";", "d": ",", "correct": 3, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "C Basics", "difficulty": 2, "text": "sizeof(int) on most modern systems is:", "a": "1 byte", "b": "2 bytes", "c": "4 bytes", "d": "8 bytes", "correct": 3, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "C Basics", "difficulty": 2, "text": "Which operator gives the remainder of a division?", "a": "/", "b": "%", "c": "*", "d": "&", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "C Basics", "difficulty": 3, "text": "For 'int a[5];', accessing a[5] is:", "a": "Valid (last element)", "b": "Undefined behavior", "c": "Always returns 0", "d": "Always a compile error", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "C Basics", "difficulty": 3, "text": "What is the value of 7 & 3 in C?", "a": "3", "b": "7", "c": "4", "d": "10", "correct": 1, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "Data Structures", "difficulty": 1, "text": "Which data structure follows LIFO?", "a": "Queue", "b": "Stack", "c": "Array", "d": "Tree", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "Data Structures", "difficulty": 1, "text": "Which data structure follows FIFO?", "a": "Stack", "b": "Queue", "c": "Heap", "d": "Graph", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "Data Structures", "difficulty": 2, "text": "Time complexity of binary search:", "a": "O(n)", "b": "O(log n)", "c": "O(n^2)", "d": "O(1)", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "Data Structures", "difficulty": 2, "text": "Which structure uses nodes linked by pointers?", "a": "Array", "b": "Linked list", "c": "Matrix", "d": "String", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "Data Structures", "difficulty": 3, "text": "Worst-case time complexity of Bubble Sort:", "a": "O(n)", "b": "O(n log n)", "c": "O(n^2)", "d": "O(log n)", "correct": 3, "explanation": null, "source": "legacy"}, {"subject": "Computer Science", "topic": "Data Structures", "difficulty": 3, "text": "Inorder traversal of a BST visits keys in:", "a": "Random order", "b": "Sorted order", "c": "Reverse level order", "d": "Preorder", "correct": 2, "explanation": null, "source": "legacy"}, {"subject": "English", "topic": "Right form of verbs", "difficulty": 2, "text": "If he _____ harder, he would have passed the exam.", "a": "studied", "b": "had studied", "c": "has studied", "d": "studies", "correct": 2, "explanation": null, "source": "legacy"}];
+const KEY = 'smartlearn_web_v1';
+let MEM = null, SID = null;
+try { SID = sessionStorage.getItem('sl_sid'); } catch (e) {}
+function load() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  d = d || MEM;
+  if (!d) d = { students: {}, questions: SEED.map((q, i) => ({ id: i + 1, ...q })), quizzes: [], answers: {}, nq: SEED.length + 1, nz: 1 };
+  return d;
+}
+let DB = load();
+function save() { MEM = DB; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
+const fail = (m, s = 400) => { const e = new Error(m); e.status = s; throw e; };
+const str = (v, max) => (typeof v === 'string' && v.trim() && v.trim().length <= max) ? v.trim() : null;
+const pwOk = p => typeof p === 'string' && p.length >= 8 && p.length <= 72;
+const level = p => p >= 80 ? 'Strong' : p >= 50 ? 'Average' : 'Weak';
+const remark = p => p >= 80 ? 'Excellent work!' : p >= 60 ? 'Good job. Keep practicing!' : p >= 40 ? 'Fair. More practice will help.' : 'Needs improvement. Review the weak topics.';
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pub = q => ({ id: q.id, subject: q.subject, topic: q.topic, text: q.text, options: [q.a, q.b, q.c, q.d] });
+const now = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().replace('T', ' ').slice(0, 19);
+const b64 = u => btoa(String.fromCharCode(...u));
+const newSalt = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+async function hashPw(pw, salt) {                         // PBKDF2: the password itself is never stored
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salted = Uint8Array.from(atob(salt), c => c.charCodeAt(0));
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salted, iterations: 150000, hash: 'SHA-256' }, k, 256)));
+}
+const tries = {};
+const limited = k => { const n = Date.now(); tries[k] = (tries[k] || []).filter(t => n - t < 9e5); if (tries[k].length >= 8) return true; tries[k].push(n); return false; };
+const setSid = id => { SID = id; try { id ? sessionStorage.setItem('sl_sid', id) : sessionStorage.removeItem('sl_sid'); } catch (e) {} };
+const cur = () => { const s = SID && DB.students[SID]; if (!s) fail('Please log in.', 401); return s; };
+const sess = s => ({ id: s.id, name: s.name, anim: s.anim });
+function topicStats(sid) {
+  const g = {};
+  for (const z of DB.quizzes.filter(z => z.student_id === sid && !z.legacy))
+    for (const a of DB.answers[z.id] || []) {
+      const q = DB.questions.find(x => x.id === a.qid); if (!q) continue;
+      const t = g[q.subject + '|' + q.topic] ||= { subject: q.subject, topic: q.topic, asked: 0, correct: 0 };
+      t.asked++; t.correct += a.ok ? 1 : 0;
+    }
+  return Object.values(g).map(r => ({ ...r, percent: Math.round(r.correct * 1000 / r.asked) / 10, level: level(r.correct * 100 / r.asked) }));
+}
+async function api(u, b) {
+  b = b || {};
+  if (u === 'register') {
+    const id = str(b.id, 20), name = str(b.name, 50);
+    if (!id || !/^[A-Za-z0-9_-]{3,20}$/.test(id)) fail('Student ID: 3-20 letters, numbers, - or _.');
+    if (!name) fail('Please enter your name (up to 50 characters).');
+    if (!pwOk(b.password)) fail('Password must be 8-72 characters.');
+    if (DB.students[id]) fail('That ID is already registered.', 409);
+    const salt = newSalt(); DB.students[id] = { id, name, salt, hash: await hashPw(b.password, salt), anim: 'full' }; save();
+    setSid(id); return sess(DB.students[id]);
+  }
+  if (u === 'login') {
+    const id = str(b.id, 20) || '';
+    if (limited(id)) fail('Too many attempts. Try again in 15 minutes.', 429);
+    const s = DB.students[id];
+    if (!s || typeof b.password !== 'string' || await hashPw(b.password, s.salt) !== s.hash) fail('Wrong student ID or password.', 401);
+    setSid(id); return sess(s);
+  }
+  if (u === 'activate') fail('Old C-program accounts are not part of this online version.');
+  if (u === 'logout') { setSid(null); return { ok: true }; }
+  const me = cur();
+  if (u === 'me') return sess(me);
+  if (u === 'settings') { if (!['full', 'reduced', 'off'].includes(b.anim)) fail('Invalid setting.'); me.anim = b.anim; save(); return { ok: true }; }
+  if (u === 'password') {
+    if (typeof b.current !== 'string' || await hashPw(b.current, me.salt) !== me.hash) fail('Current password is wrong.', 401);
+    if (!pwOk(b.next)) fail('New password must be 8-72 characters.');
+    me.salt = newSalt(); me.hash = await hashPw(b.next, me.salt); save(); return { ok: true };
+  }
+  if (u === 'meta') {
+    const out = {}, c = {};
+    for (const q of DB.questions) c[q.subject + '|' + q.topic] = (c[q.subject + '|' + q.topic] || 0) + 1;
+    for (const k of Object.keys(c).sort()) { const [s, t] = k.split('|'); (out[s] ||= []).push({ topic: t, n: c[k] }); }
+    return { subjects: out, total: DB.questions.length };
+  }
+  if (u === 'session') {
+    const sub = str(b.subject, 40), top = str(b.topic, 40) || '', d = Number(b.difficulty) || 0;
+    if (!sub) fail('Choose a subject.');
+    const all = shuffle(DB.questions.filter(q => q.subject === sub && (!top || q.topic === top) && (!(d >= 1 && d <= 3) || q.difficulty === d)));
+    if (!all.length) fail('No questions match that choice.', 404);
+    const n = Math.min(all.length, Math.max(1, parseInt(b.n) || all.length));
+    return { available: all.length, questions: all.slice(0, n).map(pub) };
+  }
+  if (u === 'practice/check') {
+    const q = DB.questions.find(x => x.id === b.qid); if (!q) fail('Question not found.', 404);
+    return { correct: Number(b.chosen) === q.correct, answer: q.correct, explanation: q.explanation };
+  }
+  if (u === 'quiz/submit') {
+    const a = b.answers, seen = new Set(), rows = [];
+    if (!Array.isArray(a) || !a.length || a.length > 200) fail('No answers.');
+    for (const x of a) {
+      const q = DB.questions.find(y => y.id === x.qid), c = Number(x.chosen);
+      if (!q || seen.has(q.id) || !Number.isInteger(c) || c < 0 || c > 4) fail('Invalid answers.');
+      seen.add(q.id); rows.push({ q, c });
+    }
+    const correct = rows.filter(r => r.c === r.q.correct).length, skipped = rows.filter(r => r.c === 0).length;
+    const total = rows.length, incorrect = total - correct - skipped, percent = Math.round(correct * 10000 / total) / 100;
+    const tops = new Set(rows.map(r => r.q.topic)), ds = new Set(rows.map(r => r.q.difficulty)), id = DB.nz++;
+    DB.quizzes.push({ id, student_id: me.id, subject: rows[0].q.subject, topic: tops.size === 1 ? [...tops][0] : 'All topics', difficulty: ds.size === 1 ? [...ds][0] : 0, total, correct, incorrect, skipped, percent, legacy: 0, created: now() });
+    DB.answers[id] = rows.map(r => ({ qid: r.q.id, chosen: r.c, ok: r.c === r.q.correct }));
+    save(); return { id, total, correct, incorrect, skipped, percent, remark: remark(percent) };
+  }
+  const mine = () => DB.quizzes.filter(z => z.student_id === me.id);
+  if (u === 'performance') {
+    const topics = topicStats(me.id), subj = {};
+    for (const t of topics) { const s = subj[t.subject] ||= { subject: t.subject, asked: 0, correct: 0 }; s.asked += t.asked; s.correct += t.correct; }
+    const subjects = Object.values(subj).map(s => ({ ...s, percent: Math.round(s.correct * 1000 / s.asked) / 10, level: level(s.correct * 100 / s.asked) }));
+    const sorted = [...topics].sort((x, y) => y.percent - x.percent);
+    return { topics, subjects, strongest: sorted[0] || null, weakest: sorted.length > 1 ? sorted[sorted.length - 1] : null, trend: mine().slice(-10) };
+  }
+  if (u === 'stats') {
+    const z = mine(), t = topicStats(me.id).sort((x, y) => y.percent - x.percent);
+    return { quizzes: z.length, average: z.length ? Math.round(z.reduce((s, x) => s + x.percent, 0) / z.length * 10) / 10 : null, asked: z.reduce((s, x) => s + x.total, 0),
+      strongest: t[0] || null, weakest: t.length > 1 ? t[t.length - 1] : null, recent: z.slice(-5).reverse() };
+  }
+  if (u === 'results') return mine().slice().reverse();
+  if (u.startsWith('results/')) {
+    const z = mine().find(x => x.id === +u.slice(8)); if (!z) fail('Result not found.', 404);
+    const items = z.legacy ? null : (DB.answers[z.id] || []).map(a => { const q = DB.questions.find(y => y.id === a.qid); return { text: q.text, a: q.a, b: q.b, c: q.c, d: q.d, correct: q.correct, explanation: q.explanation, topic: q.topic, chosen: a.chosen }; });
+    return { quiz: z, items };
+  }
+  if (u === 'questions') {
+    const f = { subject: str(b.subject, 40), topic: str(b.topic, 40), text: str(b.text, 256), a: str(b.a, 100), b: str(b.b, 100), c: str(b.c, 100), d: str(b.d, 100) }, d = Number(b.difficulty), k = Number(b.correct);
+    if (Object.values(f).some(v => !v) || ![1, 2, 3].includes(d) || ![1, 2, 3, 4].includes(k)) fail('Fill every field. Subject/topic up to 40, question up to 256, options up to 100 characters.');
+    if (DB.questions.some(q => q.subject === f.subject && q.topic === f.topic && q.text === f.text)) fail('This question already exists.', 409);
+    DB.questions.push({ id: DB.nq++, ...f, difficulty: d, correct: k, explanation: b.explanation ? str(b.explanation, 300) : null, source: 'web' }); save(); return { ok: true };
+  }
+  fail('Not found.', 404);
+}
+
+const TABS = ['Home', 'Practice', 'Quiz', 'Performance', 'Past Results', 'Add Questions', 'Account'];
+const DIFF = ['Mixed', 'Easy', 'Medium', 'Hard'], MOTION = ['full', 'reduced', 'off'];
+const orb = '<div class="o" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div></div>';
+const cube = '<div class="q" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
+const lv = l => `<span class="tag ${l}">${l}</span>`;
+const lvl = p => p >= 80 ? 'Strong' : p >= 50 ? 'Average' : 'Weak';
+const bar = (n, p, l) => `<div>${esc(n)} <span class="m">${p}% ${lv(l)}</span></div><div class="bar ${l}"><i style="width:${p}%"></i></div>`;
+const tile = (a, b) => `<div class="c"><div class="m">${a}</div><div class="big">${b}</div></div>`;
+let me = null, S = {};
+const view = h => { $('#view').innerHTML = h; };
+const say = (id, t, ok) => { const e = $(id); e.textContent = t; e.className = ok ? 'ok' : 'err'; };
+
+async function boot() {
+  try { me = await api('me'); document.body.dataset.motion = me.anim; shell(); go('Home'); } catch { authView('login'); }
+}
+function shell() {
+  $('#root').innerHTML = `<nav><b>SmartLearn</b><button class="g" id="menu" aria-label="Menu" onclick="$('#links').classList.toggle('open')">Menu</button>
+  <div id="links">${TABS.map(t => `<button class="t" data-t="${t}" onclick="go('${t}')">${t}</button>`).join('')}</div>
+  <button class="g" id="mo" onclick="cycleMotion()"></button></nav><main class="wrap" id="view"></main>`;
+  motionLabel();
+}
+function motionLabel() { $('#mo').textContent = 'Motion: ' + document.body.dataset.motion; }
+async function cycleMotion() {
+  const m = MOTION[(MOTION.indexOf(document.body.dataset.motion) + 1) % 3];
+  document.body.dataset.motion = m; me.anim = m; motionLabel(); try { await api('settings', { anim: m }); } catch {}
+}
+async function go(t) {
+  S = {}; $('#links').classList.remove('open');
+  document.querySelectorAll('nav .t').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  try {
+    ({ Home: home, Practice: () => setup('practice'), Quiz: () => setup('quiz'), Performance: perf,
+       'Past Results': results, 'Add Questions': addQ, Account: account })[t]();
+  } catch (e) { view(`<p class="err">${esc(e.message)}</p>`); }
+}
+const guard = f => async (...a) => { try { await f(...a); } catch (e) { if (e.status === 401) authView('login'); else view(`<p class="err">${esc(e.message)}</p>`); } };
+
+/* ---------- authentication ---------- */
+function authView(mode) {
+  const f = (id, l, t = 'text', extra = '') => `<label>${l}<input id="${id}" type="${t}" ${extra} ${t === 'password' ? 'class="pw" autocomplete="' + (mode === 'login' ? 'current-password' : 'new-password') + '"' : ''}></label>`;
+  const forms = {
+    login: ['Welcome back', f('id', 'Student ID') + f('pw', 'Password', 'password'), 'Log in'],
+    register: ['Create your account', f('id', 'Student ID') + f('name', 'Full name') + f('pw', 'Password (8+ characters)', 'password') + f('pw2', 'Confirm password', 'password'), 'Create account'],
+    activate: ['Activate your old account', '<p class="m">For students who used the C version. Ask the project owner for a one-time activation code.</p>' + f('id', 'Student ID') + f('code', 'Activation code') + f('pw', 'New password (8+ characters)', 'password') + f('pw2', 'Confirm password', 'password'), 'Activate and log in']
+  }[mode];
+  $('#root').innerHTML = `<div class="auth"><div style="max-width:380px">${orb}<h1 style="font-size:2.6rem">SmartLearn</h1><p class="m">Practice. Take quizzes. See your strong and weak topics.</p>
+  <button class="g" onclick="cycleAuthMotion()">Motion: <span id="am">${document.body.dataset.motion}</span></button></div>
+  <form class="c" onsubmit="event.preventDefault();doAuth('${mode}')"><h2>${forms[0]}</h2>${forms[1]}
+  <label><input type="checkbox" style="width:auto;min-height:0" onchange="document.querySelectorAll('.pw').forEach(i=>i.type=this.checked?'text':'password')"> Show password</label>
+  <p id="am2" class="err" role="alert"></p><button class="b" style="width:100%">${forms[2]}</button>
+  <p class="m" style="text-align:center">${mode !== 'login' ? '<a href="#" onclick="authView(\'login\');return false">Log in</a> · ' : ''}${mode !== 'register' ? '<a href="#" onclick="authView(\'register\');return false">Create account</a> · ' : ''}</p></form></div>`;
+}
+function cycleAuthMotion() { const m = MOTION[(MOTION.indexOf(document.body.dataset.motion) + 1) % 3]; document.body.dataset.motion = m; $('#am').textContent = m; }
+async function doAuth(mode) {
+  const v = id => ($('#' + id) || {}).value || '';
+  if (mode !== 'login' && v('pw') !== v('pw2')) return say('#am2', 'The two passwords do not match.');
+  const body = { id: v('id').trim(), password: v('pw') };
+  if (mode === 'register') body.name = v('name');
+  if (mode === 'activate') body.code = v('code').trim();
+  try { me = await api(mode === 'login' ? 'login' : mode, body); document.body.dataset.motion = me.anim; shell(); go('Home'); }
+  catch (e) { say('#am2', e.message); }
+}
+async function logout() { await api('logout', {}); me = null; authView('login'); }
+
+/* ---------- 1. Home ---------- */
+const home = guard(async () => {
+  const s = await api('stats');
+  const rec = s.recent.length ? s.recent.map(r => `<p class="m">${r.created.slice(0, 16)} · ${esc(r.subject)}, ${esc(r.topic)} · ${r.percent}% ${lv(r.legacy ? 'Legacy' : 'Detailed')}</p>`).join('') : '<p class="m">No quizzes yet. Take your first quiz!</p>';
+  view(`<h1>Welcome back, ${esc(me.name)}</h1><p class="m">Student ID: ${esc(me.id)}</p><br>
+  <div class="row">${tile('Quizzes completed', s.quizzes)}${tile('Average score', s.average === null ? '—' : s.average + '%')}${tile('Questions answered', s.asked)}${tile('Learning progress', s.average === null ? 'Not started' : s.average + '% average')}</div>
+  <div class="row"><div class="c"><h3>Strongest and weakest</h3>${s.strongest ? `<p>Strongest: ${esc(s.strongest.topic)} ${s.strongest.percent}% ${lv(s.strongest.level)}</p>` : '<p class="m">Take a quiz to see your topics.</p>'}${s.weakest ? `<p>Weakest: ${esc(s.weakest.topic)} ${s.weakest.percent}% ${lv(s.weakest.level)}</p>` : ''}</div>
+  <div class="c"><h3>Recent activity</h3>${rec}</div><div class="c">${orb}<button class="b" onclick="go('Practice')">Practice</button><button class="g" onclick="go('Quiz')">Quiz</button></div></div>`);
+});
+
+/* ---------- 2 & 3. Practice and Quiz ---------- */
+const setup = guard(async mode => {
+  const m = await api('meta'); S = { mode, meta: m };
+  const subs = Object.keys(m.subjects);
+  if (!subs.length) return view('<p class="m">The question bank is empty. Add questions first.</p>');
+  view(`<h1>${mode === 'practice' ? 'Practice' : 'Quiz'}</h1><p class="m">${mode === 'practice' ? 'You see the answer after every question.' : 'Answers stay hidden until you finish.'}</p><br>
+  <div class="row"><form class="c" style="flex:2" onsubmit="event.preventDefault();start()">
+  <label>Subject<select id="su" onchange="topics()">${subs.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+  <label>Topic<select id="to"></select></label>
+  <label>Difficulty<select id="di">${DIFF.map((d, i) => `<option value="${i}">${d}</option>`).join('')}</select></label>
+  ${mode === 'quiz' ? '<label>Number of questions<input id="nq" type="number" min="1" max="200" value="10"></label>' : ''}
+  <p id="sm" class="err" role="alert"></p><button class="b">Start ${mode}</button></form><div class="c">${cube}<p class="m">Questions come in a random order every time.</p></div></div>`);
+  topics();
+});
+function topics() { const t = S.meta.subjects[$('#su').value] || []; $('#to').innerHTML = '<option value="">All topics</option>' + t.map(x => `<option>${esc(x.topic)}</option>`).join(''); }
+async function start() {
+  try {
+    const r = await api('session', { subject: $('#su').value, topic: $('#to').value, difficulty: +$('#di').value, n: S.mode === 'quiz' ? +$('#nq').value : undefined });
+    Object.assign(S, { qs: r.questions, i: 0, ans: [], sel: 0, fb: null, sub: $('#su').value }); question();
+  } catch (e) { say('#sm', e.message); }
+}
+function question() {
+  const q = S.qs[S.i], n = S.qs.length, pr = S.mode === 'practice';
+  const opts = q.options.map((o, k) => {
+    let c = 'k'; if (S.fb) c += k + 1 === S.fb.answer ? ' good' : (k + 1 === S.sel ? ' bad' : ''); else if (S.sel === k + 1) c += ' on';
+    return `<button class="${c}" onclick="pick(${k + 1})">${'ABCD'[k]}) ${esc(o)}</button>`;
+  }).join('');
+  const fb = S.fb ? `<div class="c" style="margin-top:12px"><b>${S.fb.correct ? 'Correct!' : (S.sel ? 'Wrong.' : 'Skipped.')}</b> <span class="m">Correct answer: ${'ABCD'[S.fb.answer - 1]}) ${esc(q.options[S.fb.answer - 1])}</span>${S.fb.explanation ? `<p class="m">Explanation: ${esc(S.fb.explanation)}</p>` : ''}</div>` : '';
+  const btns = S.fb ? `<button class="b" onclick="next()">${S.i + 1 < n ? 'Next question' : 'See summary'}</button><button class="g" onclick="finish()">Quit</button>`
+    : `<button class="b" onclick="submitA()">Submit answer</button><button class="g" onclick="skip()">Skip</button><button class="g" onclick="${pr ? 'finish()' : 'leave()'}">${pr ? 'Quit' : 'Leave quiz'}</button>`;
+  view(`<div class="m" style="display:flex;justify-content:space-between"><span>Question ${S.i + 1}/${n}</span><span>${esc(q.subject)} · ${esc(q.topic)}</span></div>
+  <div class="bar"><i style="width:${Math.round((S.i + (S.fb ? 1 : 0)) * 100 / n)}%"></i></div><div class="c"><h2>${esc(q.text)}</h2>${opts}<p id="qm" class="err" role="alert"></p>${btns}</div>${fb}`);
+}
+function pick(k) { if (!S.fb) { S.sel = k; question(); } }
+async function submitA() { if (!S.sel) return say('#qm', 'Choose an answer, or press Skip.'); await record(S.sel); }
+async function skip() { S.sel = 0; await record(0); }
+async function record(chosen) {
+  const q = S.qs[S.i];
+  if (S.mode === 'practice') {
+    try { S.fb = await api('practice/check', { qid: q.id, chosen }); S.ans.push({ qid: q.id, chosen, ok: S.fb.correct }); question(); } catch (e) { say('#qm', e.message); }
+  } else { S.ans.push({ qid: q.id, chosen }); next(); }
+}
+function next() { S.i++; S.sel = 0; S.fb = null; S.i >= S.qs.length ? finish() : question(); }
+function leave() { if (confirm('Leave this quiz? Your answers will not be saved.')) go('Quiz'); }
+async function finish() {
+  if (S.mode === 'practice') {
+    const a = S.ans, ok = a.filter(x => x.ok).length, sk = a.filter(x => !x.chosen).length;
+    return view(`<h1>Practice finished</h1><div class="row">${tile('Answered', a.length)}${tile('Correct', ok)}${tile('Incorrect', a.length - ok - sk)}${tile('Skipped', sk)}${tile('Accuracy', a.length ? Math.round(ok * 100 / a.length) + '%' : '—')}</div>
+    <button class="b" onclick="go('Practice')">Practice again</button><button class="g" onclick="go('Quiz')">Take a quiz</button>`);
+  }
+  try {
+    const r = await api('quiz/submit', { answers: S.ans.map(x => ({ qid: x.qid, chosen: x.chosen })) });
+    view(`<h1>Quiz result</h1><p class="m">${esc(r.remark)}</p><br><div class="row">${tile('Total', r.total)}${tile('Correct', r.correct)}${tile('Incorrect', r.incorrect)}${tile('Skipped', r.skipped)}${tile('Score', r.correct + ' / ' + r.total)}${tile('Percentage', r.percent + '%')}</div>
+    <button class="b" onclick="go('Past Results')">View results</button><button class="g" onclick="go('Quiz')">Another quiz</button>`);
+  } catch (e) { view(`<p class="err">${esc(e.message)}</p>`); }
+}
+
+/* ---------- 4. Performance ---------- */
+const perf = guard(async () => {
+  const p = await api('performance');
+  const trend = p.trend.length >= 2 ? `<div class="trend" role="img" aria-label="Recent quiz percentages">${p.trend.map(t => `<div style="height:${Math.max(t.percent, 3)}%" title="${t.percent}%"></div>`).join('')}</div>` : '<p class="m">Complete at least two quizzes to see your progress.</p>';
+  view(`<h1>Performance Analysis</h1><p class="m">Strong: 80% or above · Average: 50-79% · Weak: below 50%. Based on quizzes taken on the website (old C results have no topic details).</p><br>
+  ${p.topics.length ? `<div class="row"><div class="c" style="flex:2"><h3>Topic-wise</h3>${p.topics.map(t => bar(t.topic + ' (' + t.subject + ')', t.percent, t.level)).join('')}</div>
+  <div class="c"><h3>Subject-wise</h3>${p.subjects.map(t => bar(t.subject, t.percent, t.level)).join('')}<p>Strongest: ${esc(p.strongest.topic)}</p>${p.weakest ? `<p>Weakest: ${esc(p.weakest.topic)}</p>` : ''}</div></div>` : '<div class="c"><p class="m">No topic data yet. Take a quiz to see your strong and weak topics.</p></div><br>'}
+  <div class="row"><div class="c" style="flex:2"><h3>Recent quiz percentages</h3>${trend}</div><div class="c">${orb}</div></div>`);
+});
+
+/* ---------- 5. Past results ---------- */
+const results = guard(async () => {
+  const r = await api('results'), u = v => v ?? '<span class="m">unavailable</span>';
+  view(`<h1>Past Results</h1><p class="m">Only your own quizzes. ${lv('Legacy')} records came from the C program and have limited details.</p><br><div class="c scroll">${r.length ? `<table><tr><th>Date</th><th>Subject</th><th>Topic</th><th>Difficulty</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Score</th><th>%</th><th>Record</th><th></th></tr>
+  ${r.map(x => `<tr><td>${x.created.slice(0, 16)}</td><td>${esc(x.subject)}</td><td>${esc(x.topic)}</td><td>${DIFF[x.difficulty] ?? u(null)}</td><td>${u(x.correct)}</td><td>${u(x.incorrect)}</td><td>${u(x.skipped)}</td><td>${u(x.correct)}/${u(x.total)}</td><td>${x.percent}%</td><td>${lv(x.legacy ? 'Legacy' : 'Detailed')}</td>
+  <td>${x.legacy ? '<span class="m">Summary only</span>' : `<button class="g" onclick="detail(${x.id})">Inspect</button>`}</td></tr>`).join('')}</table>` : '<p class="m">No results yet.</p>'}</div>`);
+});
+const detail = guard(async id => {
+  const d = await api('results/' + id), z = d.quiz;
+  view(`<h1>Quiz details</h1><p class="m">${z.created.slice(0, 16)} · ${esc(z.subject)} · ${esc(z.topic)} · ${z.correct}/${z.total} (${z.percent}%) · skipped ${z.skipped}</p><br>
+  ${d.items.map((x, i) => { const o = [x.a, x.b, x.c, x.d]; return `<div class="c" style="margin-bottom:12px"><b>${i + 1}. ${esc(x.text)}</b>
+  <p>Your answer: ${x.chosen ? 'ABCD'[x.chosen - 1] + ') ' + esc(o[x.chosen - 1]) : 'Skipped'} ${x.chosen === x.correct ? '<span class="ok">Correct</span>' : ''}</p>
+  <p class="m">Correct answer: ${'ABCD'[x.correct - 1]}) ${esc(o[x.correct - 1])}</p>${x.explanation ? `<p class="m">Explanation: ${esc(x.explanation)}</p>` : ''}</div>`; }).join('')}
+  <button class="g" onclick="go('Past Results')">Back</button>`);
+});
+
+/* ---------- 6. Add questions ---------- */
+function addQ() {
+  const f = (id, l, t = 'text') => `<label>${l}<input id="${id}" oninput="prev()" maxlength="${id === 'qt' ? 256 : 100}"></label>`;
+  view(`<h1>Add Questions</h1><p class="m">New questions join the question bank for everyone.</p><br><div class="row"><form class="c" style="flex:2" onsubmit="event.preventDefault();saveQ()">
+  ${f('qs', 'Subject')}${f('qp', 'Topic')}<label>Difficulty<select id="qd" onchange="prev()"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></label>
+  <label>Question<textarea id="qt" oninput="prev()" maxlength="256"></textarea></label>${f('oa', 'Option A')}${f('ob', 'Option B')}${f('oc', 'Option C')}${f('od', 'Option D')}
+  <label>Correct answer<select id="qc" onchange="prev()"><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option></select></label>
+  <label>Explanation (optional)<textarea id="qe" oninput="prev()" maxlength="300"></textarea></label><p id="qm" role="alert"></p><button class="b">Save question</button></form>
+  <div class="c" id="pv"></div></div>`); prev();
+}
+function prev() {
+  const v = id => $('#' + id).value.trim(), o = ['oa', 'ob', 'oc', 'od'];
+  $('#pv').innerHTML = `<h3>Preview</h3><p class="m">${esc(v('qs'))} · ${esc(v('qp'))} · ${DIFF[+$('#qd').value]}</p><h3>${esc(v('qt')) || 'Your question appears here'}</h3>
+  ${o.map((id, k) => `<div class="k ${+$('#qc').value === k + 1 ? 'good' : ''}">${'ABCD'[k]}) ${esc(v(id))}</div>`).join('')}${v('qe') ? `<p class="m">Explanation: ${esc(v('qe'))}</p>` : ''}`;
+}
+async function saveQ() {
+  const v = id => $('#' + id).value;
+  try { await api('questions', { subject: v('qs'), topic: v('qp'), difficulty: +v('qd'), text: v('qt'), a: v('oa'), b: v('ob'), c: v('oc'), d: v('od'), correct: +v('qc'), explanation: v('qe') });
+    say('#qm', 'Question saved. It is now in the question bank.', true); } catch (e) { say('#qm', e.message); }
+}
+
+/* ---------- 7. Account ---------- */
+function account() {
+  view(`<h1>Account</h1><br><div class="row"><div class="c"><h3>Profile</h3><p>Name: ${esc(me.name)}</p><p>Student ID: ${esc(me.id)}</p><button class="b" onclick="logout()">Log out</button></div>
+  <form class="c" onsubmit="event.preventDefault();chpw()"><h3>Change password</h3><label>Current password<input id="p0" type="password" autocomplete="current-password"></label>
+  <label>New password (8+ characters)<input id="p1" type="password" autocomplete="new-password"></label><label>Confirm new password<input id="p2" type="password" autocomplete="new-password"></label>
+  <p id="pm" role="alert"></p><button class="b">Update password</button></form>
+  <div class="c"><h3>Animation</h3><label>Level<select id="an" onchange="setAnim()">${MOTION.map(m => `<option ${m === me.anim ? 'selected' : ''}>${m}</option>`).join('')}</select></label>${cube}</div></div>`);
+}
+async function setAnim() { me.anim = $('#an').value; document.body.dataset.motion = me.anim; motionLabel(); await api('settings', { anim: me.anim }); }
+async function chpw() {
+  if ($('#p1').value !== $('#p2').value) return say('#pm', 'The new passwords do not match.');
+  try { await api('password', { current: $('#p0').value, next: $('#p1').value }); say('#pm', 'Password updated.', true); } catch (e) { say('#pm', e.message); }
+}
+boot();
+
+</script>
+</body>
+</html>
